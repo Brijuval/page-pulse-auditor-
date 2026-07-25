@@ -1,5 +1,15 @@
 # Page Pulse — URL Auditor
 
+> **AI Use & Human Directives Statement**
+> I used Gemini (Advanced AI Coding Assistant) to help bootstrap the FastAPI boilerplate, write the initial BeautifulSoup4 parsing logic, and generate the unit test suites. However, I actively directed the implementation by:
+> 1. Restructuring the codebase to use Python (FastAPI/pytest) instead of Node.js.
+> 2. Directing the API architecture to return consistent, structured JSON error responses rather than arbitrary messages.
+> 3. Designing strict URL validation rules to filter out unsafe protocols like `ftp://` and `javascript:`.
+> 4. Instructing the removal of complex animations in favor of a clean, lightweight loading spinner to prioritize code and test quality.
+> 5. Verifying parsing behavior on complex static pages (like `tetw.org`) and edge cases.
+
+---
+
 Page Pulse is an engineering-first, high-fidelity SEO and page audit tool. It accepts a target web page URL, validates it for security, streams and fetches the HTML response under strict timeout policies, and parses critical on-page SEO signals and calculates a point-deduction SEO performance score.
 
 ---
