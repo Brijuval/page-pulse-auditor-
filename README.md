@@ -1,5 +1,7 @@
 # Page Pulse — URL Auditor
 
+**Live URL**: [https://page-pulse-auditor-xyzm.onrender.com](https://page-pulse-auditor-xyzm.onrender.com)
+
 > **AI Use & Human Directives Statement**
 > I used Gemini (Advanced AI Coding Assistant) to help bootstrap the FastAPI boilerplate, write the initial BeautifulSoup4 parsing logic, and generate the unit test suites. However, I actively directed the implementation by:
 > 1. Restructuring the codebase to use Python (FastAPI/pytest) instead of Node.js.
