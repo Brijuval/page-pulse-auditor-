@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Audit any website URL instantly for SEO metrics, image alt tags, heading structure, and response latency. Get a complete analysis with Page Pulse.">
+  <title>Page Pulse | Professional SEO & Speed Auditor</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="glow-container">
+    <div class="glow-spot glow-1"></div>
+    <div class="glow-spot glow-2"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="main-header">
+      <h1 class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">PAGE<span class="highlight">PULSE</span></span>
+      </h1>
+      <p class="tagline">Instant Website SEO & Performance Auditor</p>
+    </header>
+
+    <!-- Audit Input Form -->
+    <main class="main-content">
+      <section class="audit-section">
+        <form id="audit-form" class="audit-form-container">
+          <div class="input-wrapper">
+            <input 
+              type="url" 
+              id="url-input" 
+              placeholder="Enter website URL (e.g., https://example.com)" 
+              required
+              autocomplete="off"
+            />
+            <button type="submit" id="submit-btn">
+              <span class="btn-text">Audit URL</span>
+              <div class="btn-loader hidden"></div>
+            </button>
+          </div>
+        </form>
+        <div id="error-banner" class="error-banner hidden">
+          <span class="error-icon">⚠️</span>
+          <span id="error-message" class="error-message"></span>
+        </div>
+      </section>
+
+      <!-- Loading Spinner -->
+      <section id="loading-state" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p class="loading-text">Analyzing page content, checking images, and calculating SEO score...</p>
+      </section>
+
+      <!-- Audit Results Dashboard -->
+      <section id="results-dashboard" class="results-dashboard hidden">
+        
+        <!-- Overview Grid -->
+        <div class="overview-grid">
+          
+          <!-- SEO Score Card -->
+          <div class="card score-card">
+            <h3>SEO Score</h3>
+            <div class="score-circle-container">
+              <div class="score-circle">
+                <span id="seo-score-value">0</span>
+                <span class="score-total">/100</span>
+              </div>
+            </div>
+            <p id="seo-score-label" class="score-label">Neutral</p>
+          </div>
+
+          <!-- HTTP Status Card -->
+          <div class="card status-card">
+            <h3>Response Status</h3>
+            <div class="status-display">
+              <span id="status-code">---</span>
+            </div>
+            <p id="status-desc" class="status-desc">HTTP Status</p>
+          </div>
+
+          <!-- Response Time Card -->
+          <div class="card latency-card">
+            <h3>Latency</h3>
+            <div class="latency-display">
+              <span id="response-time">0</span><span class="unit">ms</span>
+            </div>
+            <span id="latency-badge" class="badge">Checking</span>
+          </div>
+
+          <!-- Word Count Card -->
+          <div class="card wordcount-card">
+            <h3>Content Volume</h3>
+            <div class="wordcount-display">
+              <span id="word-count">0</span>
+            </div>
+            <p class="wordcount-desc">Approx. Word Count</p>
+          </div>
+
+        </div>
+
+        <!-- Detailed Audit Analysis -->
+        <div class="detailed-analysis">
+          <h2>Audit Details</h2>
+          
+          <!-- Title Tag Audit -->
+          <div class="audit-item" id="audit-title">
+            <div class="audit-item-header">
+              <div class="audit-meta">
+                <span class="audit-status-dot"></span>
+                <h4>Page Title</h4>
+              </div>
+              <span class="char-count" id="title-char-count">0 chars</span>
+            </div>
+            <div class="audit-item-body">
+              <code id="title-text-display">No title found</code>
+              <p class="audit-tip" id="title-tip"></p>
+            </div>
+          </div>
+
+          <!-- Meta Description Audit -->
+          <div class="audit-item" id="audit-meta-desc">
+            <div class="audit-item-header">
+              <div class="audit-meta">
+                <span class="audit-status-dot"></span>
+                <h4>Meta Description</h4>
+              </div>
+              <span class="char-count" id="meta-char-count">0 chars</span>
+            </div>
+            <div class="audit-item-body">
+              <code id="meta-text-display">No meta description found</code>
+              <p class="audit-tip" id="meta-tip"></p>
+            </div>
+          </div>
+
+          <!-- Heading Structure Audit -->
+          <div class="audit-item" id="audit-h1">
+            <div class="audit-item-header">
+              <div class="audit-meta">
+                <span class="audit-status-dot"></span>
+                <h4>Heading Tag Structure</h4>
+              </div>
+              <span class="tag-badge" id="h1-count-badge">0 H1 Tags</span>
+            </div>
+            <div class="audit-item-body">
+              <p class="audit-description-text">Every page should have exactly one H1 tag to establish the main topic. Having multiple or zero H1 tags can confuse search engines.</p>
+              <p class="audit-tip" id="h1-tip"></p>
+            </div>
+          </div>
+
+          <!-- Image Alt Tag Audit -->
+          <div class="audit-item" id="audit-images">
+            <div class="audit-item-header">
+              <div class="audit-meta">
+                <span class="audit-status-dot"></span>
+                <h4>Image Optimizations</h4>
+              </div>
+              <span class="tag-badge" id="image-stats-badge">0 / 0 missing</span>
+            </div>
+            <div class="audit-item-body">
+              <p class="audit-description-text">Images missing alternative text (alt attributes) harm accessibility for screen readers and reduce search engine visibility.</p>
+              <div id="image-list-container" class="image-list-container">
+                <table class="image-audit-table">
+                  <thead>
+                    <tr>
+                      <th>Image Source</th>
+                      <th>CSS Class</th>
+                    </tr>
+                  </thead>
+                  <tbody id="image-audit-tbody">
+                    <!-- Dynamic Rows -->
+                  </tbody>
+                </table>
+              </div>
+              <p class="audit-tip" id="images-tip"></p>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Footer with mandatory Credit -->
+    <footer class="main-footer">
+      <p class="credit-text">
+        <a href="https://digitalheroesco.com" target="_blank" id="credit-link">Built for Digital Heroes Training Task</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
